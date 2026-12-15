@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape the Lung: Bronchiolitis (RESY 311)</title>
+<meta name="claude:search" content="An interactive escape-room style lesson on infant bronchiolitis. A breathing lung animation shows the disease, a narrator explains it, then the viewer solves seven locks (pathophysiology, signs, diagnosis, management, an RT case) to escape. Looks like a dark clinical game with an animated lung. Also called a medical escape room or serious game.">
+<style>
+:root{--bg:#0b1220;--card:#131c2f;--line:#24324f;--tx:#e8eefc;--mut:#9fb0d0;--ok:#5eead4;--bad:#fb7185;--ac:#7aa2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);padding:4px 0 10px}
+.pips{display:flex;gap:6px}
+.pip{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.pip.on{background:var(--ac)}.pip.done{background:var(--ok)}
+.lungbox{background:radial-gradient(ellipse at 50% 40%,#16233f,#0b1220 70%);border:1px solid var(--line);border-radius:16px;padding:6px;text-align:center}
+#lungwrap{transform-origin:50% 55%;animation:breathe 4.4s ease-in-out infinite;display:inline-block;width:min(300px,70vw)}
+[data-state=sick] #lungwrap{animation-duration:1.5s}
+@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+.lobe{fill:#e98a95;stroke:#ffb4bd;stroke-width:2;transition:fill 1.2s}
+[data-state=sick] .lobe{fill:#a04a63}
+[data-state=clear] .lobe{fill:#e98a95}
+.tree path{stroke:#ffe3e6;stroke-width:4;fill:none;stroke-linecap:round}
+.plug{fill:#e7d27a;opacity:0;transition:opacity 1s}
+[data-state=sick] .plug{opacity:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+h1{font-size:26px;margin:10px 0 4px}h2{font-size:20px;margin:0 0 6px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.mut{color:var(--mut)}
+.say{border-left:3px solid var(--ac);padding:2px 12px;color:var(--mut);font-size:14px;margin:10px 0}
+button{font:inherit;color:var(--tx);background:#1c2a47;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--ac)}
+button.primary{background:var(--ac);color:#0b1220;border-color:var(--ac);font-weight:600;text-align:center}
+button.right{background:#0f3b36;border-color:var(--ok)}button.wrong{background:#431a26;border-color:var(--bad)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.fb{margin-top:10px;font-size:14px;min-height:20px}.fb.bad{color:var(--bad)}.fb.ok{color:var(--ok)}
+.reveal{border-color:var(--ok)}
+.reveal h3{margin:0 0 6px;color:var(--ok);font-size:16px}
+.reveal ul{margin:6px 0 0 18px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row .seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:6px 10px;font-size:14px}.seg button.sel{background:var(--ac);color:#0b1220;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:8px 12px}
+.slot{min-height:42px;border:1px dashed var(--line);border-radius:10px;padding:8px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.small{font-size:13px}
+a{color:var(--ac)}
+#replay{display:none}
+</style>
+<div class="wrap">
+ <header><span>RESY 311 · Creative Disease Project</span><span class="pips" id="pips" aria-label="progress"></span></header>
+ <div class="lungbox" id="lungbox" data-state="clear">
+  <div id="lungwrap">
+  <svg viewBox="0 0 300 270" role="img" aria-label="Animated lungs">
+   <path class="lobe" d="M142 80C92 72 38 124 42 196C46 248 108 262 134 232C146 196 144 130 142 80Z"/>
+   <path class="lobe" d="M158 80C208 72 262 124 258 196C254 248 192 262 166 232C154 196 156 130 158 80Z"/>
+   <g class="tree">
+    <path d="M150 18V92"/><path d="M150 92L112 128M150 92L188 128"/>
+    <path d="M112 128L84 150M112 128L110 176M112 128L132 160"/>
+    <path d="M188 128L216 150M188 128L190 176M188 128L168 160"/>
+    <path d="M84 150L64 166M110 176L96 204M132 160L134 196M216 150L236 166M190 176L204 204M168 160L166 196"/>
+   </g>
+   <g class="plug"><circle cx="64" cy="166" r="7"/><circle cx="96" cy="204" r="7"/><circle cx="134" cy="196" r="7"/><circle cx="236" cy="166" r="7"/><circle cx="204" cy="204" r="7"/><circle cx="166" cy="196" r="7"/><circle cx="84" cy="150" r="5"/><circle cx="216" cy="150" r="5"/></g>
+  </svg>
+  </div>
+  <div class="small mut" id="lungcap">Healthy infant lungs</div>
+ </div>
+ <div id="stage"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Narration: optional recordings placed at audio/s0.mp3 ... s7.mp3 (student's own voice) */
+let audio=null;
+function narrate(id){
+  if(audio){try{audio.pause()}catch(e){}}
+  const r=$('#replay'); if(r) r.style.display='none';
+  audio=new Audio(id+'.mp3');
+  audio.addEventListener('canplay',()=>{const r=$('#replay'); if(r) r.style.display='inline-block'});
+  const p=audio.play(); if(p&&p.catch)p.catch(()=>{});
+}
+function setLung(state,cap){$('#lungbox').dataset.state=state;$('#lungcap').textContent=cap}
+
+const STAGES=[
+{id:'s1',title:'Lock 1: Meet the culprit',say:'Bronchiolitis is a viral infection of the tiny airways, the bronchioles, in babies under 2 years. Which virus is behind most cases?',
+ lung:['sick','Infected lungs: small airways narrowing'],
+ tasks:[{type:'mcq',q:'Which virus causes about 70% of bronchiolitis cases worldwide?',opts:['Influenza A','RSV (respiratory syncytial virus)','Adenovirus','Measles virus'],ans:1,hint:'Think of the virus that peaks every winter in infants and is named for how it makes cells fuse.'}],
+ reveal:'<h3>Unlocked: definition and epidemiology</h3><ul><li>Bronchiolitis = acute viral inflammation of the bronchioles in children under 2 years.</li><li>RSV causes about 70% of cases worldwide.</li><li>Saudi Arabia: bronchiolitis prevalence in children is reported at 25% to 88%, with RSV in 35% to 95% of detected viruses (BMC Pediatrics, 2025).</li><li>Peak season in Saudi Arabia is roughly September to January.</li></ul>'},
+{id:'s2',title:'Lock 2: What goes wrong inside',say:'The virus attacks the lining of the small airways. Put the events in the right order.',
+ lung:['sick','Mucus plugs forming in the bronchioles'],
+ tasks:[{type:'order',q:'Tap the steps in the correct order, first to last.',items:['Virus infects bronchiolar epithelial cells','Cells swell, die and slough off','Edema and mucus form plugs of debris','Small airways narrow or block','Air trapping, atelectasis and V/Q mismatch','Hypoxemia and increased work of breathing']}],
+ reveal:'<h3>Unlocked: pathophysiology</h3><ul><li>An infant\'s airways are tiny, so a little swelling causes a big rise in resistance.</li><li>Partial blockage traps air (hyperinflation); complete blockage collapses alveoli (atelectasis).</li><li>Ventilated but unperfused and perfused but unventilated areas create V/Q mismatch, which causes hypoxemia.</li></ul>'},
+{id:'s3',title:'Lock 3: Read the baby',say:'Sort each item: is it a sign or symptom, a risk factor, or something that points to a different diagnosis?',
+ lung:['sick','Fast, shallow breathing'],
+ tasks:[{type:'sort',q:'Choose a category for each card.',cats:['Sign or symptom','Risk factor','Different diagnosis'],items:[['Nasal flaring and chest retractions',0],['Expiratory wheeze and crackles',0],['Poor feeding',0],['Born prematurely',1],['Age under 6 months',1],['Exposure to tobacco smoke',1],['Barking cough with stridor',2],['Sudden choking while eating',2]]}],
+ reveal:'<h3>Unlocked: signs, symptoms and risk factors</h3><ul><li>Typical course: runny nose and cough for 1 to 3 days, then fast breathing, wheeze, crackles, retractions and poor feeding. Young infants may have apnea.</li><li>Risk factors: prematurity, age under 6 months, chronic lung or heart disease, tobacco smoke, crowded settings, no breastfeeding.</li><li>Barking cough with stridor suggests croup; sudden choking suggests a foreign body.</li></ul>'},
+{id:'s4',title:'Lock 4: Choose the tests',say:'Not every baby needs every test. Pick only what the guidelines support.',
+ lung:['sick','Assessing the patient'],
+ tasks:[{type:'multi',q:'Select all tests or tools that are appropriate for a typical case.',opts:[['History and physical examination',1],['Pulse oximetry (SpO₂)',1],['Blood gas (ABG or capillary) if severe distress or tiring',1],['Routine chest X-ray for every infant',0],['Routine blood cultures and CBC for every infant',0],['Routine viral testing to decide treatment',0]]}],
+ reveal:'<h3>Unlocked: diagnosis</h3><ul><li>Bronchiolitis is a <b>clinical diagnosis</b> from history and exam.</li><li>SpO₂ and respiratory rate guide the severity.</li><li>Chest X-ray only if the course is atypical or severe. Viral swabs help with infection control, not treatment.</li><li>Blood gas: a rising PaCO₂ with respiratory acidosis warns of fatigue and impending respiratory failure.</li></ul>'},
+{id:'s5',title:'Lock 5: Myth or fact',say:'Management is mostly supportive. Decide which statements are true.',
+ lung:['sick','Supportive care keeps the infant going'],
+ tasks:[{type:'tf',q:'True or false?',items:[['Treatment is mainly supportive: nasal suction, fluids or feeding support, and oxygen when needed.',true],['Albuterol and steroids should be given routinely to every infant.',false],['Every infant with bronchiolitis needs antibiotics.',false],['Nirsevimab (and maternal RSV vaccination) can help prevent severe RSV bronchiolitis.',true]]}],
+ reveal:'<h3>Unlocked: medical and RT management</h3><ul><li>Supportive care: nasal suction, hydration and feeding, oxygen to keep SpO₂ at about 90% or higher, and monitoring.</li><li>Routine bronchodilators, steroids, antibiotics and routine hypertonic saline are not recommended in current guidelines (for example Texas Children\'s 2025).</li><li>Prevention: the 2024 Saudi Initiative consensus supports RSV immunization of infants and mothers.</li></ul>'},
+{id:'s6',title:'Lock 6: The RT decision',say:'Baby Noor, 4 months old, 6 kg. Three days of runny nose and cough. Now fast breathing with nasal flaring and retractions, wheeze and crackles, poor feeding. RR 68, SpO₂ 88% on room air. You are the respiratory therapist.',
+ lung:['sick','Baby Noor: SpO₂ 88%'],
+ tasks:[
+  {type:'mcq',q:'What is your first move?',opts:['Intubate and ventilate immediately','Suction the nose, start low-flow nasal cannula oxygen and reassess','Give routine albuterol and steroids','Wait for a chest X-ray before doing anything'],ans:1,hint:'Clear the nose and fix the hypoxemia with the least invasive support.'},
+  {type:'mcq',q:'On 2 L/min, SpO₂ is still 86% and the retractions are worse. Next?',opts:['Humidified high-flow nasal cannula at about 1 to 2 L/kg/min (6 to 12 L/min), with close monitoring','Stop the oxygen so the baby does not depend on it','Wait six hours and recheck','Racemic epinephrine every hour'],ans:0,hint:'Persistent SpO₂ below 90% despite low-flow oxygen with high work of breathing.'}],
+ reveal:'<h3>RT Spotlight: oxygen device choice</h3><ul><li>Suction first: infants breathe through the nose, and secretions raise resistance.</li><li>Start low-flow oxygen; if hypoxemia (SpO₂ below 90%) or severe distress persists, escalate to heated, humidified HFNC at about 1 to 2 L/kg/min.</li><li>Reassess often: RR, SpO₂, work of breathing, apnea. If still failing, move to CPAP and PICU and check a blood gas.</li></ul>'},
+{id:'s7',title:'Final door: Check your understanding',say:'Answer three questions to open the final door.',
+ lung:['sick','Almost out'],
+ tasks:[
+  {type:'mcq',q:'Question 1. Which part of the lung is mainly affected in bronchiolitis?',opts:['The large airways and trachea','The bronchioles (small airways)','The pleural space','The pulmonary arteries'],ans:1,hint:'It is in the name.'},
+  {type:'mcq',q:'Question 2. How is typical bronchiolitis mainly diagnosed?',opts:['Chest X-ray in every infant','Clinically, from history and examination','Pulmonary function tests','Blood cultures'],ans:1,hint:'Think of what you do at the bedside.'},
+  {type:'mcq',q:'Question 3. SpO₂ stays below 90% on low-flow oxygen and the work of breathing is high. What next?',opts:['Stop oxygen','Routine hypertonic saline only','Escalate to heated humidified high-flow nasal cannula','Discharge home'],ans:2,hint:'Escalate respiratory support.'}],
+ reveal:'<h3>Answers</h3><ul><li>1. The bronchioles.</li><li>2. Clinically, from history and exam.</li><li>3. Escalate to heated humidified HFNC (then CPAP and PICU if worsening).</li></ul>'}
+];
+
+let cur=-1;
+function pips(){const p=$('#pips');p.innerHTML='';STAGES.forEach((s,i)=>{const d=h('span','pip'+(i<cur?' done':i===cur?' on':''));p.appendChild(d)})}
+
+function start(){
+  setLung('clear','Healthy infant lungs');
+  const st=$('#stage');st.innerHTML='';
+  const c=h('div','card');
+  c.innerHTML='<div class="tag">Escape room</div><h1>Escape the Lung</h1><p class="mut">Bronchiolitis, taught by Warifa. Seven locks, one baby to save. Solve each puzzle to learn the disease and unlock the next door.</p><div class="say" id="say">Hello, I will start by introducing myself and the disease: bronchiolitis, a viral infection that blocks the smallest airways of infants.</div><div class="actions"><button class="primary" id="go">Enter the room</button><button id="replay" type="button">Replay narration</button></div>';
+  st.appendChild(c);pips();
+  $('#go').onclick=()=>{go(0)};
+  $('#replay').onclick=()=>{if(audio){audio.currentTime=0;audio.play().catch(()=>{})}};
+  narrate('s0');
+}
+
+function go(i){
+  cur=i;pips();const S=STAGES[i];setLung(...S.lung);
+  const st=$('#stage');st.innerHTML='';
+  const c=h('div','card');c.innerHTML='<div class="tag">'+S.title+'</div><div class="say">'+S.say+'</div><div class="actions"><button id="replay" type="button" class="small">Replay narration</button></div>';
+  st.appendChild(c);
+  $('#replay').onclick=()=>{if(audio){audio.currentTime=0;audio.play().catch(()=>{})}};
+  narrate(S.id);
+  const area=h('div','card');st.appendChild(area);
+  let t=0;
+  const next=()=>{
+    area.innerHTML='';
+    if(t>=S.tasks.length){
+      area.className='card reveal';
+      area.innerHTML=S.reveal;
+      const a=h('div','actions');
+      const b=h('button','primary',i<STAGES.length-1?'Next lock':'Open the final door');
+      b.onclick=()=>{i<STAGES.length-1?go(i+1):finish()};
+      a.appendChild(b);area.appendChild(a);
+      area.scrollIntoView({behavior:'smooth',block:'nearest'});
+      return;
+    }
+    RENDER[S.tasks[t].type](area,S.tasks[t],()=>{t++;setTimeout(next,500)});
+  };
+  next();
+}
+
+const RENDER={
+ mcq(box,T,done){
+  box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
+  const o=h('div','opts');const fb=h('div','fb');
+  const order=shuffle(T.opts.map((x,i)=>i));
+  order.forEach(idx=>{
+    const b=h('button',null,T.opts[idx]);
+    b.onclick=()=>{
+      if(idx===T.ans){b.classList.add('right');fb.className='fb ok';fb.textContent='Lock opened.';o.querySelectorAll('button').forEach(x=>x.disabled=true);done()}
+      else{b.classList.add('wrong');b.disabled=true;fb.className='fb bad';fb.textContent='Not quite. Hint: '+T.hint}
+    };o.appendChild(b)});
+  box.appendChild(o);box.appendChild(fb);
+ },
+ order(box,T,done){
+  box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
+  const seq=[];const slot=h('div','slot');const chips=h('div','chips');const fb=h('div','fb');
+  const draw=()=>{
+    slot.innerHTML='';seq.forEach((txt,k)=>{const b=h('button',null,(k+1)+'. '+txt);b.onclick=()=>{seq.splice(k,1);draw()};slot.appendChild(b)});
+    chips.innerHTML='';shuffle(T.items).filter(x=>!seq.includes(x)).forEach(x=>{const b=h('button','chip',x);b.onclick=()=>{seq.push(x);draw();if(seq.length===T.items.length)check()};chips.appendChild(b)});
+  };
+  const check=()=>{
+    if(seq.every((x,k)=>x===T.items[k])){fb.className='fb ok';fb.textContent='Lock opened.';chips.innerHTML='';slot.querySelectorAll('button').forEach(b=>b.disabled=true);done()}
+    else{fb.className='fb bad';fb.textContent='Not the right order. Tap a step to remove it and try again.';}
+  };
+  box.appendChild(slot);box.appendChild(chips);box.appendChild(fb);draw();
+ },
+ sort(box,T,done){
+  box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
+  const ch=T.items.map(()=>-1);const fb=h('div','fb');
+  T.items.forEach((it,k)=>{
+    const r=h('div','row');r.appendChild(h('span',null,it[0]));const seg=h('div','seg');
+    T.cats.forEach((c,ci)=>{const b=h('button',null,c);b.onclick=()=>{ch[k]=ci;seg.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};seg.appendChild(b)});
+    r.appendChild(seg);box.appendChild(r)});
+  const a=h('div','actions');const b=h('button','primary','Check');
+  b.onclick=()=>{
+    const bad=T.items.filter((it,k)=>ch[k]!==it[1]).length;
+    if(bad===0){fb.className='fb ok';fb.textContent='Lock opened.';b.disabled=true;done()}
+    else{fb.className='fb bad';fb.textContent=bad+' card(s) in the wrong place or not chosen. Adjust and check again.'}
+  };
+  a.appendChild(b);box.appendChild(a);box.appendChild(fb);
+ },
+ multi(box,T,done){
+  box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
+  const sel=new Set();const fb=h('div','fb');const o=h('div','opts');
+  T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel')};o.appendChild(b)});
+  const a=h('div','actions');const b=h('button','primary','Check');
+  b.onclick=()=>{
+    const ok=T.opts.every((op,k)=>!!op[1]===sel.has(k));
+    if(ok){fb.className='fb ok';fb.textContent='Lock opened.';b.disabled=true;done()}
+    else{fb.className='fb bad';fb.textContent='Not quite. Some choices are missing or should not be selected. Remember: only what the guidelines support.'}
+  };
+  a.appendChild(b);box.appendChild(o);box.appendChild(a);box.appendChild(fb);
+ },
+ tf(box,T,done){
+  box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
+  const ch=T.items.map(()=>null);const fb=h('div','fb');
+  T.items.forEach((it,k)=>{
+    const r=h('div','row');r.appendChild(h('span',null,it[0]));const seg=h('div','seg');
+    [true,false].forEach(v=>{const b=h('button',null,v?'True':'False');b.onclick=()=>{ch[k]=v;seg.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};seg.appendChild(b)});
+    r.appendChild(seg);box.appendChild(r)});
+  const a=h('div','actions');const b=h('button','primary','Check');
+  b.onclick=()=>{
+    const bad=T.items.filter((it,k)=>ch[k]!==it[1]).length;
+    if(bad===0){fb.className='fb ok';fb.textContent='Lock opened.';b.disabled=true;done()}
+    else{fb.className='fb bad';fb.textContent=bad+' statement(s) wrong or unanswered. Try again.'}
+  };
+  a.appendChild(b);box.appendChild(a);box.appendChild(fb);
+ }
+};
+
+function finish(){
+  cur=STAGES.length;pips();setLung('clear','Healthy lungs: baby Noor recovers');
+  const st=$('#stage');st.innerHTML='';
+  const c=h('div','card reveal');
+  c.innerHTML='<div class="tag">Escaped</div><h1>You saved baby Noor</h1><p>She improved on high-flow oxygen and went home after a few days. Thank you for playing.</p><h3>References</h3><ol class="small mut"><li>Saudi Initiative of Bronchiolitis Diagnosis, Management, and Prevention: 2024 updated consensus on the prevention of RSV. 2024. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11321529" target="_blank" rel="noopener">PMC11321529</a></li><li>Burden and severity of bronchiolitis in the post-COVID era in a tertiary centre in Saudi Arabia. BMC Pediatrics. 2025. <a href="https://link.springer.com/article/10.1186/s12887-025-05801-7" target="_blank" rel="noopener">Link</a></li><li>Texas Children\'s Hospital Evidence-Based Outcomes Center. Bronchiolitis Evidence-Based Guideline. 2025. <a href="https://www.texaschildrens.org/sites/tc/files/uploads/documents/BronchiolitisGuideline_FINAL.pdf" target="_blank" rel="noopener">PDF</a></li></ol><div class="actions"><button id="again" class="primary">Play again</button></div>';
+  st.appendChild(c);$('#again').onclick=start;
+  narrate('s8');
+}
+start();
+</script>
+</body>
+</html>
