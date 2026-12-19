@@ -210,7 +210,7 @@ const RENDER={
  },
  multi(box,T,done){
   box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
-  const sel=new Set();const fb=h('div','fb');const o=h('div','opts');
+    T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);o.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('sel',sel.has(j)))};o.appendChild(b)});
   T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel')};o.appendChild(b)});
   const a=h('div','actions');const b=h('button','primary','Check');
   b.onclick=()=>{
