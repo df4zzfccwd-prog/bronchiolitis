@@ -52,6 +52,8 @@ button.right{background:#0f3b36;border-color:var(--ok)}button.wrong{background:#
 .slot{min-height:42px;border:1px dashed var(--line);border-radius:10px;padding:8px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .small{font-size:13px}
+.up{margin-top:10px;font-size:13px;color:var(--mut)}
+.up input{color:var(--mut);margin-top:4px}
 a{color:var(--ac)}
 #replay{display:none}
 </style>
@@ -80,7 +82,7 @@ const $=s=>document.querySelector(s);
 function h(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-/* Narration: optional recordings placed at audio/s0.mp3 ... s7.mp3 (student's own voice) */
+/* Narration: optional recordings placed at audio/s0.mp3 ... s8.mp3 (student's own voice) */
 let audio=null;
 function narrate(id){
   if(audio){try{audio.pause()}catch(e){}}
@@ -134,20 +136,34 @@ function start(){
   setLung('clear','Healthy infant lungs');
   const st=$('#stage');st.innerHTML='';
   const c=h('div','card');
-  c.innerHTML='<div class="tag">Escape room</div><h1>Escape the Lung</h1><p class="mut">Bronchiolitis, taught by Warifa. Seven locks, one baby to save. Solve each puzzle to learn the disease and unlock the next door.</p><div class="say" id="say">Hello, I will start by introducing myself and the disease: bronchiolitis, a viral infection that blocks the smallest airways of infants.</div><div class="actions"><button class="primary" id="go">Enter the room</button><button id="replay" type="button">Replay narration</button></div>';
+  c.innerHTML='<div class="tag">Escape room</div><h1>Escape the Lung</h1><p class="mut">Bronchiolitis, taught by Warifa. Seven locks, one baby to save. Solve each puzzle to learn the disease and unlock the next door.</p><div class="say" id="say">Hello, I will start by introducing myself and the disease: bronchiolitis, a viral infection that blocks the smallest airways of infants.</div><div class="actions"><button class="primary" id="go">Enter the room</button><button id="replay" type="button">Replay narration</button></div><div class="up"><label>Upload your voice for this intro: <input type="file" id="up" accept="audio/*"></label></div>';
   st.appendChild(c);pips();
   $('#go').onclick=()=>{go(0)};
   $('#replay').onclick=()=>{if(audio){audio.currentTime=0;audio.play().catch(()=>{})}};
+  attachUpload();
   narrate('s0');
+}
+
+/* Lets the student upload their own audio for the current lock */
+function attachUpload(){
+  const up=$('#up'); if(!up) return;
+  up.onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    if(audio){try{audio.pause()}catch(x){}}
+    audio=new Audio(URL.createObjectURL(f));
+    const r=$('#replay'); if(r) r.style.display='inline-block';
+    audio.play().catch(()=>{});
+  };
 }
 
 function go(i){
   cur=i;pips();const S=STAGES[i];setLung(...S.lung);
   const st=$('#stage');st.innerHTML='';
-  const c=h('div','card');c.innerHTML='<div class="tag">'+S.title+'</div><div class="say">'+S.say+'</div><div class="actions"><button id="replay" type="button" class="small">Replay narration</button></div>';
+  const c=h('div','card');c.innerHTML='<div class="tag">'+S.title+'</div><div class="say">'+S.say+'</div><div class="actions"><button id="replay" type="button" class="small">Replay narration</button></div><div class="up"><label>Upload your voice for this lock: <input type="file" id="up" accept="audio/*"></label></div>';
   st.appendChild(c);
   $('#replay').onclick=()=>{if(audio){audio.currentTime=0;audio.play().catch(()=>{})}};
   narrate(S.id);
+  attachUpload();
   const area=h('div','card');st.appendChild(area);
   let t=0;
   const next=()=>{
@@ -210,8 +226,8 @@ const RENDER={
  },
  multi(box,T,done){
   box.appendChild(h('div',null,'<b>'+T.q+'</b>'));
-    T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);o.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('sel',sel.has(j)))};o.appendChild(b)});
-  T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel')};o.appendChild(b)});
+  const sel=new Set();const fb=h('div','fb');const o=h('div','opts');
+  T.opts.forEach((op,k)=>{const b=h('button',null,op[0]);b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);o.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('sel',sel.has(j)))};o.appendChild(b)});
   const a=h('div','actions');const b=h('button','primary','Check');
   b.onclick=()=>{
     const ok=T.opts.every((op,k)=>!!op[1]===sel.has(k));
